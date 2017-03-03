@@ -9,7 +9,7 @@ First choose the API that your data server satisfies:
 * dvid://
 * render://
 * openconnectome://
-* preconputed:// [(read more)](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API)
+* precomputed:// [(read more)](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API)
 * python://
 * nifti://
 Then specify the url to your data server.
