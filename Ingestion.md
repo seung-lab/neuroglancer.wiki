@@ -3,6 +3,8 @@
 First create a kubernets cluster
 ```
 gcloud container clusters create digest-cluster
+# create a deployment call digest from that image container
+kubectl run digest --image=gcr.io/neuromancer-seung-import/digest 
 ```
 
 
