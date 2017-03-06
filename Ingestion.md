@@ -2,7 +2,7 @@
 
 First create a kubernets cluster
 ```
-gcloud container --project "neuromancer-seung-import" clusters create "digest-cluster" --zone "us-central1-a" --machine-type "custom-1-6656" --image-type "GCI" --disk-size "100" --scopes "https://www.googleapis.com/auth/compute","https://www.googleapis.com/auth/devstorage.full_control","https://www.googleapis.com/auth/taskqueue","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/trace.append" --num-nodes "50" --network "default" --enable-cloud-logging --no-enable-cloud-monitoring
+gcloud container --project "neuromancer-seung-import" clusters create "digest-cluster" --zone "us-east1-b" --machine-type "custom-1-6656" --image-type "GCI" --disk-size "100" --scopes "https://www.googleapis.com/auth/compute","https://www.googleapis.com/auth/devstorage.full_control","https://www.googleapis.com/auth/taskqueue","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/trace.append" --num-nodes "50" --network "default" --enable-cloud-logging --no-enable-cloud-monitoring
 # create a deployment call digest from that image container
 kubectl run digest --image=gcr.io/neuromancer-seung-import/digest 
 ```
