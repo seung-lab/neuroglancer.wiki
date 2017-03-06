@@ -6,6 +6,12 @@ gcloud container --project "neuromancer-seung-import" clusters create "digest-cl
 # create a deployment call digest from that image container
 kubectl run digest --image=gcr.io/neuromancer-seung-import/digest 
 ```
+# To look at the log of a given 'pods'
+```
+kubectl get pods
+#assuming the id of a pod is digest-1115202986-dw9bc
+kubectl logs digest-1115202986-dw9bc
+```
 
 
 #To manually create/update docker image
