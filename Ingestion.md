@@ -18,7 +18,9 @@ An example of a task is:
    "chunk_path": "gs://neuroglancer/zfish_v0/image/build/0-1024_0-1024_0-128",
    "chunk_encoding": "npz",
    "info_path": "gs://neuroglancer/zfish_v0/image/info"
-}```
+}
+```
+
 It contains the path to chunk to process and the encoding of the chunk require to understand it, the info path contains all the information required to output the files that follows the [Precomputed API](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API).
 We want all tasks to be independent of each other and to only depend on a single chunk.
 This means that neuroglancer's chunk size( defined in the info size) should be a multiple of the chunk we are processing, otherwise we would only be able to write a partial chunk requiring some synchronization between tasks. Similarly the downsamples define in the info file, should be such that no partial chunk is written.
