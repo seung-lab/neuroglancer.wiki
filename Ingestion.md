@@ -1,6 +1,9 @@
 #Dataset Ingestion
 This page describes the general workflow on how to upload datasets  accessible via the [Precomputed API](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API).
 
+All dataset are stored in a bucket called neuroglance. Dataset names are all lowercase and ends with a version like "zfish_v0". 
+To list all datasets currently available run `gsutil ls gs://neuroglancer/` in a terminal or go to `https://console.cloud.google.com/storage/browser/neuroglancer/?project=neuromancer-seung-import` in your browser. 
+
 
 
 ## Kubernets Tasks Execution
