@@ -30,7 +30,7 @@ This means that neuroglancer's chunk size( defined in the info size) should be a
 ### Run digestion on a cluster
 Thirdly, A cluster is created which runs containers that continuously process tasks until the queue is empty.
 
-### Creating Superdownsampling tasks
+### Creating Superdownsample tasks
 Imagine the case in which the chunks stored in e `build/` are of size 1024^3 and the chunk size define in info is 64^3. Then there can only be four downsample level which probably won't be enough if the dataset is relatively large.
 More downsampling can be done after all the "ingestion" tasks are processed. The scale to be downsample should be defined in the info file.<br> 
 For example of a "superdownsampling" task define as:
@@ -42,8 +42,26 @@ For example of a "superdownsampling" task define as:
 ```
 Will pull 8 chunks from "gs://neuroglancer/zfish_v0/image/20_20_45/" convering a volume of 128^3 and downsampling it and save it in the chunk_path.
 
-### Creating Meshing tasks
-
+### Creating Mesh tasks
+A meshing task can only be apply to a segmentation type layer.
+An example of a "mesh" task:
+```json
+{
+   "chunks_key": "gs://neuroglancer/zfish_v0/segmentation/5_5_45/",
+   "chunk_dims": "0-1024_0-1024_0-128",
+   "info_path":  "gs://neuroglancer/zfish_v0/segmentation/info",
+   "lod": 0,
+   "simplification":5,
+   "segments": []
+}
+```
+* "chunk_key is a path to an scale level, so that you can start meshing from a downsample segmentation for faster processing but where very thin objects might get lost.
+* "chunk_dims" specifies the size of the chunks to process, the bigger it is the most memory it will be required.
+* "info_path" path to the info file to find which other scales are available.
+* "lod": so far neuroglancer supports only one level of detail for meshes.
+* "simplification": 0 means no simplification, and 10 is the maximum where most detail is lost.
+* "segments": is a list of ids that are presents in the chunk being processed and that we want to produce meshes for, if empty all meshes are produced. 
+  
 ## Kubernets Cluster
 
 First create a kubernets cluster
