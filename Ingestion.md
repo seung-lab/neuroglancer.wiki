@@ -1,4 +1,9 @@
 #Dataset Ingestion
+This page describes the general workflow on how to upload datasets  accessible via the [Precomputed API](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API).
+
+
+
+## Kubernets Tasks Execution
 
 First create a kubernets cluster
 ```
@@ -7,26 +12,22 @@ gcloud container --project "neuromancer-seung-import" clusters create "digest-cl
 gcloud config set container/cluster digest-cluster 
 kubectl run digest --image=gcr.io/neuromancer-seung-import/digest 
 ```
-# To look at the log of a given 'pods'
+To look at the log of a given 'pods'
 ```
 kubectl get pods
 #assuming the id of a pod is digest-1115202986-dw9bc
 kubectl logs digest-1115202986-dw9bc
 ```
 
-# Resize cluster to size 30
+Resize cluster to size 30
 ```
 gcloud container clusters resize digest-cluster --size 30 --zone us-central1-a
 ```
-# Resize deployment to size 30
+Resize deployment to size 30
 ```
 kubectl scale deployment digest --replicas=30
 ```
-
-# Delete cluster
-
-
-#To manually create/update docker image
+To manually create/update docker image
 ```
 cd neuroglancer/python
 # copy your credentials (hopefully a temporally hack)
