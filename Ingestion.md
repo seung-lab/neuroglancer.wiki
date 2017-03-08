@@ -2,7 +2,9 @@
 This page describes the general workflow on how to upload datasets  accessible via the [Precomputed API](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API).
 
 All dataset are stored in a bucket called neuroglance. Dataset names are all lowercase and ends with a version like "zfish_v0". 
-To list all datasets currently available run `gsutil ls gs://neuroglancer/` in a terminal or go to `https://console.cloud.google.com/storage/browser/neuroglancer/?project=neuromancer-seung-import` in your browser. 
+To list all datasets currently available run `gsutil ls gs://neuroglancer/` in a terminal or go to `https://console.cloud.google.com/storage/browser/neuroglancer/?project=neuromancer-seung-import` in your browser.
+
+Inside a dataset "directory" you will find layers which can be [directly displayed in neuroglancer](https://github.com/seung-lab/neuroglancer/wiki#how-to-add-a-layer-to-neuroglancer). A layer containing electronc microscopy images is named `image`, the labeled image produced by watershed before any agglomeration is called `segmentation` , after agglomeration is named `segmentation_0.2` if it was merged up to a threshold of `0.2`.
 
 
 
