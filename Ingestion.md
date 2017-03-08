@@ -12,7 +12,7 @@ Inside a dataset "directory" you will find layers which can be [directly display
 The data we want to ingest is copy to a `build/` subdirectory inside our layer. For example, `gs://neuroglancer/zfish_v0/image/build`. This can be done in our command line by `gsutil -m cp ./path/to/data/* gs://neuroglancer/zfish_v0/image/build/`.<br>
 The data should follow the [Chunked representation of volume data.](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API#chunked-representation-of-volume-data).
 
-### Create ingestion tasks
+### Creating ingestion tasks
 Secondly, An "ingestion" task is created for each chunk and pushed to [Google's pull queue](https://console.cloud.google.com/appengine/taskqueues/pull-queue?project=neuromancer-seung-import&serviceId=default).<br>
 An example of a task is:
 ```json
