@@ -8,10 +8,12 @@ To list all datasets currently available run `gsutil ls gs://neuroglancer/` in a
 Inside a dataset "directory" you will find layers which can be [directly displayed in neuroglancer](https://github.com/seung-lab/neuroglancer/wiki#how-to-add-a-layer-to-neuroglancer). A layer containing electron microscopy images is named `image`, the labeled image produced by watershed before any agglomeration is called `segmentation` , after agglomeration is named `segmentation_0.2` if it was merged up to a threshold of `0.2`. The output of the convnets is stored in a layer named `affinities`.
 
 ## Process
-Firstly, The data we want to ingest is copy to a `build/` subdirectory inside our layer. For example, `gs://neuroglancer/zfish_v0/image/build`. This can be done in our command line by `gsutil -m cp ./path/to/data/* gs://neuroglancer/zfish_v0/image/build/`.<br>
+### Copy to build directory
+The data we want to ingest is copy to a `build/` subdirectory inside our layer. For example, `gs://neuroglancer/zfish_v0/image/build`. This can be done in our command line by `gsutil -m cp ./path/to/data/* gs://neuroglancer/zfish_v0/image/build/`.<br>
 The data should follow the [Chunked representation of volume data.](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API#chunked-representation-of-volume-data).
 
-Secondly, An "ingestion" task is created for each chunk and pushed to [Google's pull queue](https://console.cloud.google.com/appengine/taskqueues/pull-queue?project=neuromancer-seung-import&serviceId=default).
+### Create ingestion tasks
+Secondly, An "ingestion" task is created for each chunk and pushed to [Google's pull queue](https://console.cloud.google.com/appengine/taskqueues/pull-queue?project=neuromancer-seung-import&serviceId=default).<br>
 An example of a task is:
 ```json
 {
@@ -25,11 +27,13 @@ It contains the path to chunk to process and the encoding of the chunk require t
 We want all tasks to be independent of each other and to only depend on a single chunk.
 This means that neuroglancer's chunk size( defined in the info size) should be a multiple of the chunk we are processing, otherwise we would only be able to write a partial chunk requiring some synchronization between tasks. Similarly downsampling is done up to what is possible so that only complete chunks are written.
 
+### Run digestion on a cluster
 Thirdly, A cluster is created which runs containers that continuously process tasks until the queue is empty.
 
+### Creating Superdownsampling tasks
 Imagine the case in which the chunks stored in e `build/` are of size 1024^3 and the chunk size define in info is 64^3. Then there can only be four downsample level which probably won't be enough if the dataset is relatively large.
-More downsampling can be done after all the "ingestion" tasks are processed. The scale to be downsample should be defined in the info file. 
-For example the task define as:
+More downsampling can be done after all the "ingestion" tasks are processed. The scale to be downsample should be defined in the info file.<br> 
+For example of a "superdownsampling" task define as:
 ```json
 {
    "chunk_path": "gs://neuroglancer/zfish_v0/image/40_40_45/0-64_0-64_0-64",
@@ -38,6 +42,7 @@ For example the task define as:
 ```
 Will pull 8 chunks from "gs://neuroglancer/zfish_v0/image/20_20_45/" convering a volume of 128^3 and downsampling it and save it in the chunk_path.
 
+### Creating Meshing tasks
 
 ## Kubernets Cluster
 
