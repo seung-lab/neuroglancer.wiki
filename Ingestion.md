@@ -25,8 +25,12 @@ It contains the path to chunk to process and the encoding of the chunk require t
 We want all tasks to be independent of each other and to only depend on a single chunk.
 This means that neuroglancer's chunk size( defined in the info size) should be a multiple of the chunk we are processing, otherwise we would only be able to write a partial chunk requiring some synchronization between tasks. Similarly the downsamples define in the info file, should be such that no partial chunk is written.
 
+Thirdly, A cluster is created in which starts running containers which continuously process tasks until the queue is empty.
 
-## Kubernets Tasks Execution
+
+
+
+## Kubernets Cluster
 
 First create a kubernets cluster
 ```
