@@ -23,11 +23,20 @@ An example of a task is:
 
 It contains the path to chunk to process and the encoding of the chunk require to understand it, the info path contains all the information required to output the files that follows the [Precomputed API](https://github.com/seung-lab/neuroglancer/wiki/Precomputed-API).
 We want all tasks to be independent of each other and to only depend on a single chunk.
-This means that neuroglancer's chunk size( defined in the info size) should be a multiple of the chunk we are processing, otherwise we would only be able to write a partial chunk requiring some synchronization between tasks. Similarly the downsamples define in the info file, should be such that no partial chunk is written.
+This means that neuroglancer's chunk size( defined in the info size) should be a multiple of the chunk we are processing, otherwise we would only be able to write a partial chunk requiring some synchronization between tasks. Similarly downsampling is done up to what is possible so that only complete chunks are written.
 
-Thirdly, A cluster is created in which starts running containers which continuously process tasks until the queue is empty.
+Thirdly, A cluster is created which runs containers that continuously process tasks until the queue is empty.
 
-
+Imagine the case in which the chunks stored in e `build/` are of size 1024^3 and the chunk size define in info is 64^3. Then there can only be four downsample level which probably won't be enough if the dataset is relatively large.
+More downsampling can be done after all the "ingestion" tasks are processed. The scale to be downsample should be defined in the info file. 
+For example the task define as:
+```json
+{
+   "chunk_path": "gs://neuroglancer/zfish_v0/image/40_40_45/0-64_0-64_0-64",
+   "info_path": "gs://neuroglancer/zfish_v0/image/info"
+}
+```
+Will pull 8 chunks from "gs://neuroglancer/zfish_v0/image/20_20_45/" convering a volume of 128^3 and downsampling it and save it in the chunk_path.
 
 
 ## Kubernets Cluster
