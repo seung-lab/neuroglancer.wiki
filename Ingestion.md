@@ -66,10 +66,11 @@ An example of a "mesh" task:
 
 First create a kubernets cluster
 ```
-gcloud container --project "neuromancer-seung-import" clusters create "digest-cluster" --zone "us-east1-b" --machine-type "n1-standard-4" --image-type "GCI" --disk-size "100" --scopes "https://www.googleapis.com/auth/compute","https://www.googleapis.com/auth/devstorage.full_control","https://www.googleapis.com/auth/taskqueue","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/trace.append" --num-nodes "50" --network "default" --enable-cloud-logging --no-enable-cloud-monitoring
+gcloud container --project "neuromancer-seung-import" clusters create "digest-cluster" --zone "us-east1-b" --machine-type "n1-standard-16" --image-type "GCI" --disk-size "100" --scopes "https://www.googleapis.com/auth/compute","https://www.googleapis.com/auth/devstorage.full_control","https://www.googleapis.com/auth/taskqueue","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/trace.append" --num-nodes "20" --network "default" --enable-cloud-logging --no-enable-cloud-monitoring
 # create a deployment call digest from that image container
 gcloud config set container/cluster digest-cluster 
-kubectl run digest --image=gcr.io/neuromancer-seung-import/digest 
+kubectl run digest --image=gcr.io/neuromancer-seung-import/digest --replicas=640
+#It is reasonable to run two containers per available core when doing ingestion tasks
 ```
 To look at the log of a given 'pods'
 ```
@@ -84,7 +85,7 @@ gcloud container clusters resize digest-cluster --size 30 --zone us-central1-a
 ```
 Resize deployment to size 30
 ```
-kubectl scale deployment digest --replicas=30
+kubectl scale deployment digest 
 ```
 To manually create/update docker image
 ```
