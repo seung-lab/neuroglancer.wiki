@@ -66,7 +66,7 @@ An example of a "mesh" task:
 
 First create a kubernets cluster
 ```
-gcloud container --project "neuromancer-seung-import" clusters create "digest-cluster" --zone "us-east1-b" --machine-type "custom-1-6656" --image-type "GCI" --disk-size "100" --scopes "https://www.googleapis.com/auth/compute","https://www.googleapis.com/auth/devstorage.full_control","https://www.googleapis.com/auth/taskqueue","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/trace.append" --num-nodes "50" --network "default" --enable-cloud-logging --no-enable-cloud-monitoring
+gcloud container --project "neuromancer-seung-import" clusters create "digest-cluster" --zone "us-east1-b" --machine-type "n1-standard-4" --image-type "GCI" --disk-size "100" --scopes "https://www.googleapis.com/auth/compute","https://www.googleapis.com/auth/devstorage.full_control","https://www.googleapis.com/auth/taskqueue","https://www.googleapis.com/auth/logging.write","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/servicecontrol","https://www.googleapis.com/auth/service.management.readonly","https://www.googleapis.com/auth/trace.append" --num-nodes "50" --network "default" --enable-cloud-logging --no-enable-cloud-monitoring
 # create a deployment call digest from that image container
 gcloud config set container/cluster digest-cluster 
 kubectl run digest --image=gcr.io/neuromancer-seung-import/digest 
@@ -89,8 +89,6 @@ kubectl scale deployment digest --replicas=30
 To manually create/update docker image
 ```
 cd neuroglancer/python
-# copy your credentials (hopefully a temporally hack)
-cp $GOOGLE_APPLICATION_CREDENTIALS ./application_default_credentials.json
 #create container
 docker build --tag gcr.io/neuromancer-seung-import/digest . 
 #push container to google cloud, so that the kubernet cluster can access it
