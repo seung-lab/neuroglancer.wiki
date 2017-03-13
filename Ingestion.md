@@ -47,7 +47,7 @@ A meshing task can only be apply to a segmentation type layer.
 An example of a "mesh" task:
 ```json
 {
-   "chunk_key": "gs://neuroglancer/zfish_v0/segmentation/5_5_45/",
+   "chunk_key": "gs://neuroglancer/zfish_v0/segmentation/5_5_45",
    "chunk_position": "0-1024_0-1024_0-128",
    "info_path":  "gs://neuroglancer/zfish_v0/segmentation/info",
    "lod": 0,
