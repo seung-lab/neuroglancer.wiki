@@ -68,7 +68,7 @@ A Mean task is simultaneously applied to a segmentation and an affinities layer.
 An example of a "MeanGraph" task is:
 ```json
 {
-   "chunk_position": "0-1024_1024-2048_0-128"
+   "chunk_position": "0-1024_1024-2048_0-128",
    "info_path_affinities":  "gs://neuroglancer/zfish_v0/affinities/info",
    "info_path_segmentation":  "gs://neuroglancer/zfish_v0/segmentation/info",
 }
