@@ -53,6 +53,8 @@ Let's say you are manipulating a dataset and you want to save a sector of proces
 
      vol.upload_image(img, offset)
 
+Coming Soon(?): I'm thinking of making it so that you can write to a volume like `vol[ 0:10, :, : ] = img` followed by a commit process. I'm still trying to work out the right workflow though.
+
 Updating Info Files
 -------------------
 
