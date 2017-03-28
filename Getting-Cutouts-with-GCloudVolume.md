@@ -1,7 +1,7 @@
 GCloudVolume
 ============
 
-If you are interested in getting arbitrary 3D image cutouts from Neuroglancer's Google Storage, follow this guide to get started.
+If you are interested in getting arbitrary 3D multichannel image cutouts from Neuroglancer's Google Storage, follow this guide to get started.
 
 Installation
 ------------
@@ -23,8 +23,8 @@ Once you're done with installing the necessary Google cloud components:
 
 9. The python package you need is in: $NGHOME/python/neuroglancer/ingest/volumes
 
-Using GCloudVolume
-------------------
+Reading with GCloudVolume
+-------------------------
 
     from volumes import GCloudVolume
 
@@ -38,6 +38,22 @@ Using GCloudVolume
     segmentation = vol[:,:,:] 
 
 The files will download in `./staging/gcloud/$DATASET/$LAYER/$MIP/`. The second time you access a chunk that's saved on disk, it will use disk rather than the file.
+
+The object returned from `vol[:,:,:]` is an instance of `VolumeCutout`, a subclass of `np.ndarray`. You can do anything you would ordinarily be inclined to do with a numpy array. However, if you'd like to visualize the data associated with this cutout, it comes with a method `save_images` which will write axis aligned (default z-axis) sliced PNGs to disk.
+
+Writing with GCloudVolume
+-------------------------
+
+Let's say you are manipulating a dataset and you want to save a sector of processed image to gcloud. You have a 3D or 4D numpy array and know its voxel offset into the cloud at the given mip level:
+
+     from volumes import GCloudVolume
+
+     img, offset = get_processed_image() # offset is an x,y,z tuple like (10,2,7) 
+ 
+     vol = GCloudVolume('mydataset', 'segmentation', 0)
+
+     vol.upload_image(img, offset)
+
 
 Other Features
 --------------
