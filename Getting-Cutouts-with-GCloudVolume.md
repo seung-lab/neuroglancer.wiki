@@ -44,13 +44,13 @@ The object returned from `vol[:,:,:]` is an instance of `VolumeCutout`, a subcla
 Writing with GCloudVolume
 -------------------------
 
-Let's say you are manipulating a dataset and you want to save a sector of processed image to gcloud. You have a 3D or 4D numpy array and know its voxel offset into the cloud at the given mip level:
+Let's say you are manipulating a dataset and you want to save a sector of processed image to gcloud. You have a 3D or 4D numpy array and know its voxel offset into the volume at the given mip level:
 
      from volumes import GCloudVolume
 
      img, offset = get_processed_image() # offset is an x,y,z tuple like (10,2,7) 
  
-     vol = GCloudVolume('mydataset', 'segmentation', 0)
+     vol = GCloudVolume('mydataset', layer='segmentation', mip=0)
 
      vol.upload_image(img, offset)
 
