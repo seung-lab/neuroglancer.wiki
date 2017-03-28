@@ -48,7 +48,9 @@ Let's say you are manipulating a dataset and you want to save a sector of proces
 
      from volumes import GCloudVolume
 
-     img, offset = get_processed_image() # offset is an x,y,z tuple like (10,2,7) 
+     # img is a 3D or 4D (for multichannel) numpy array
+     # offset is an x,y,z tuple like (10,2,7) 
+     img, offset = get_processed_image() 
  
      vol = GCloudVolume('mydataset', layer='segmentation', mip=0)
 
