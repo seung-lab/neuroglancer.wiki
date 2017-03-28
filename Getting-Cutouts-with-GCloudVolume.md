@@ -1,6 +1,3 @@
-GCloudVolume
-============
-
 If you are interested in getting arbitrary 3D multichannel image cutouts from Neuroglancer's Google Storage, follow this guide to get started.
 
 Installation
