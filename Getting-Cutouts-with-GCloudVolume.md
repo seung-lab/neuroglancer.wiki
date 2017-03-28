@@ -23,8 +23,8 @@ Once you're done with installing the necessary Google cloud components:
 
 9. The python package you need is in: $NGHOME/python/neuroglancer/ingest/volumes
 
-Reading with GCloudVolume
--------------------------
+Reading Images with GCloudVolume
+--------------------------------
 
     from volumes import GCloudVolume
 
@@ -41,8 +41,8 @@ The files will download in `./staging/gcloud/$DATASET/$LAYER/$MIP/`. The second 
 
 The object returned from `vol[:,:,:]` is an instance of `VolumeCutout`, a subclass of `np.ndarray`. You can do anything you would ordinarily be inclined to do with a numpy array. However, if you'd like to visualize the data associated with this cutout, it comes with a method `save_images` which will write axis aligned (default z-axis) sliced PNGs to disk.
 
-Writing with GCloudVolume
--------------------------
+Writing Images with GCloudVolume
+--------------------------------
 
 Let's say you are manipulating a dataset and you want to save a sector of processed image to gcloud. You have a 3D or 4D numpy array and know its voxel offset into the volume at the given mip level:
 
@@ -54,6 +54,18 @@ Let's say you are manipulating a dataset and you want to save a sector of proces
 
      vol.upload_image(img, offset)
 
+Updating Info Files
+-------------------
+
+You can also use GCloudVolume to edit the info metadata files that drive neuroglancer and the ingestion process.
+
+     from volumes import GCloudVolume
+ 
+     vol = GCloudVolume('mydataset', layer='segmentation', mip=0)
+
+     vol.info['$MYATTR'] = $MYVALUE
+
+     vol.commitInfo() # uploads changes to the cloud
 
 Other Features
 --------------
