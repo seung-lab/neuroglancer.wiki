@@ -2,8 +2,8 @@ Watershed
 =========
 
 Stage1: Chunk wise watershed<br>
-It only handles the case
 ```
+It only handles the case
 ws.affinity_bitsize == 32 and ws.id_bitsize == 32
 ```
 
