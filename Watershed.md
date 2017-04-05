@@ -13,4 +13,4 @@ Using  "--high=0.999996 --low=0.006821 --dust=100 --dust_low=0.3 --merge=800" on
 with border::none
 ![none](http://i.imgur.com/hnQ3flq.png)
 with border::all
-![all](http://imgur.com/a/p84tF)
+![all](http://i.imgur.com/TpceI8W.png)
