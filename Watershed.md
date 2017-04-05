@@ -11,6 +11,6 @@ Stage3: Relabels based on the output of Stage1 and Stage2 to apply the actual me
 
 Using  "--high=0.999996 --low=0.006821 --dust=100 --dust_low=0.3 --merge=800" on snemi3d 
 with border::none
-![none](http://imgur.com/a/p84tF)
+![none](http://i.imgur.com/hnQ3flq.png)
 with border::all
 ![all](http://imgur.com/a/p84tF)
