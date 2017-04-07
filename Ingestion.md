@@ -102,6 +102,7 @@ Watershed is a global transform, which means that splitting the dataset into chu
 gives a different result. But running it in a single machine can be impractical, and writing a distributed one can led to a complex implementation.<br>
 A good compromise usually is to run it in overlapping chunks, despite the decrease in performance,
 the result is more similar to the global transform.<br>
+
 As every other task, the output position saved to the segmentation layer has to be an integral number
 of the underlying chunks and be grid aligned. If two tasks are specified to run to the same underlying
 chunk the output with depend on the order of execution of the tasks which is highly undesirable. The underlying
