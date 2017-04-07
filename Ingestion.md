@@ -30,10 +30,10 @@ This means that neuroglancer's chunk size( defined in the info size) should be a
 ### Run digestion on a cluster
 Thirdly, A cluster is created which runs containers that continuously process tasks until the queue is empty.
 
-### Creating Superdownsample tasks
+### Creating Downsample tasks
 Imagine the case in which the chunks stored in e `build/` are of size 1024^3 and the chunk size define in info is 64^3. Then there can only be four downsample level which probably won't be enough if the dataset is relatively large.
 More downsampling can be done after all the "ingestion" tasks are processed. The scale to be downsample should be defined in the info file.<br> 
-For example of a "superdownsampling" task define as:
+For example of a "Downsample" task define as:
 ```json
 {
    "chunk_path": "gs://neuroglancer/zfish_v0/image/40_40_45/0-64_0-64_0-64",
@@ -74,6 +74,28 @@ An example of a "MeanGraph" task is:
 }
 ```
 When creating mean affinities region graphs it is also required to have a two pixel overlap when processing the chunks.
+
+### Creating watershed tasks
+A Mean task is simultaneously applied to a segmentation and an affinities layer.
+An example of a "Watershed" task is:
+```json
+{
+   "chunk_position": "0-1024_1024-2048_0-128",
+   "crop_position": "128-896_128-896_16-112",
+   "info_path_affinities":  "gs://neuroglancer/zfish_v0/affinities/info",
+   "info_path_segmentation":  "gs://neuroglancer/zfish_v0/segmentation/info",
+}
+```
+A chunk at "chunk_position" will be fetch from affinity layer watershed will be applied to it,
+and save at the same position in the segmentation layer.
+If "crop_position" is different that an empty string, the chunk will be cropped and save respecting
+the cropping offsets. 
+In the example above, the segmentation will be only saved in the x dimension 
+from voxel 128 to 896. While for y it will start at 1152 and end at 1920.
+Watershed is a global transform, which means that splitting the dataset into chunks for processing
+gives a different result. But running it in a single machine can be impractical, and writing a distributed one can led to a complex implementation.
+A good compromise usually is to run it in overlapping chunks, despite the decrease in performance,
+the result is more similar to the global transform. 
 
 ## Kubernets Cluster
 
