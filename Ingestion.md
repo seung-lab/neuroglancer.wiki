@@ -109,7 +109,9 @@ means the pair of voxels connected by this affinity edge is guaranteed to be in 
 * "low_threshold": edges with affinity less that this value are completely ignored.
 * "merge_threshold" and "merge_size": In the case of neighboring basins which the maximum affinity
 between them is larger than "merge_threshold" and the size of each of them is less than "merge_size" will
-be 
+be merged.
+* "dust_size": In the very end, we will inspect all the basins and the one smaller than this size will be
+remove by setting as background(value zero)"
 
 ## Kubernets Cluster
 
