@@ -84,6 +84,11 @@ An example of a "Watershed" task is:
    "crop_position": "128-896_128-896_16-112",
    "info_path_affinities":  "gs://neuroglancer/zfish_v0/affinities/info",
    "info_path_segmentation":  "gs://neuroglancer/zfish_v0/segmentation/info",
+   "high_threshold": 0.99,
+   "low_threshold": 0.1,
+   "merge_low": 0.3,   
+   "merge_size": 800,
+   "dust_size:100
 }
 ```
 A chunk at "chunk_position" will be fetch from affinity layer watershed will be applied to it,
