@@ -82,17 +82,18 @@ An example of a "Watershed" task is:
 {
    "chunk_position": "0-1024_1024-2048_0-128",
    "crop_position": "128-896_128-896_16-112",
-   "info_path_affinities":  "gs://neuroglancer/zfish_v0/affinities/info",
-   "info_path_segmentation":  "gs://neuroglancer/zfish_v0/segmentation/info",
+   "info_path_affinities": "gs://neuroglancer/zfish_v0/affinities/info",
+   "info_path_segmentation": "gs://neuroglancer/zfish_v0/segmentation/info",
    "high_threshold": 0.99,
    "low_threshold": 0.1,
-   "merge_low": 0.3,   
+   "merge_threshold": 0.3,   
    "merge_size": 800,
-   "dust_size":100
+   "dust_size": 100
 }
 ```
 A chunk at "chunk_position" will be fetch from affinity layer watershed will be applied to it,
 and save at the same position in the segmentation layer.<br>
+
 If "crop_position" is different that an empty string, the chunk will be cropped and save respecting
 the cropping offsets.<br>
 In the example above, the segmentation will be only saved in the x dimension 
@@ -101,6 +102,14 @@ Watershed is a global transform, which means that splitting the dataset into chu
 gives a different result. But running it in a single machine can be impractical, and writing a distributed one can led to a complex implementation.<br>
 A good compromise usually is to run it in overlapping chunks, despite the decrease in performance,
 the result is more similar to the global transform.<br>
+
+Advance levels of wizardly are required to choose the other threshold and sizes:
+* "high_threshold": affinities larger than this value are considered infinity, which
+means the pair of voxels connected by this affinity edge is guaranteed to be in the same basin.
+* "low_threshold": edges with affinity less that this value are completely ignored.
+* "merge_threshold" and "merge_size": In the case of neighboring basins which the maximum affinity
+between them is larger than "merge_threshold" and the size of each of them is less than "merge_size" will
+be 
 
 ## Kubernets Cluster
 
