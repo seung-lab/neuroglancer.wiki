@@ -88,19 +88,19 @@ An example of a "Watershed" task is:
    "low_threshold": 0.1,
    "merge_low": 0.3,   
    "merge_size": 800,
-   "dust_size:100
+   "dust_size":100
 }
 ```
 A chunk at "chunk_position" will be fetch from affinity layer watershed will be applied to it,
-and save at the same position in the segmentation layer.
+and save at the same position in the segmentation layer.<br>
 If "crop_position" is different that an empty string, the chunk will be cropped and save respecting
-the cropping offsets. 
+the cropping offsets.<br>
 In the example above, the segmentation will be only saved in the x dimension 
-from voxel 128 to 896. While for y it will start at 1152 and end at 1920.
+from voxel 128 to 896. While for y it will start at 1152 and end at 1920.<br>
 Watershed is a global transform, which means that splitting the dataset into chunks for processing
-gives a different result. But running it in a single machine can be impractical, and writing a distributed one can led to a complex implementation.
+gives a different result. But running it in a single machine can be impractical, and writing a distributed one can led to a complex implementation.<br>
 A good compromise usually is to run it in overlapping chunks, despite the decrease in performance,
-the result is more similar to the global transform. 
+the result is more similar to the global transform.<br>
 
 ## Kubernets Cluster
 
