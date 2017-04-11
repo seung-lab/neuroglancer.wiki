@@ -19,7 +19,7 @@ An example of a task is:
 {
    "chunk_path": "gs://neuroglancer/zfish_v0/image/build/0-1024_0-1024_0-128",
    "chunk_encoding": "npz",
-   "info_path": "gs://neuroglancer/zfish_v0/image/info"
+   "layer_path": "gs://neuroglancer/zfish_v0/image"
 }
 ```
 
@@ -37,7 +37,7 @@ For example of a "Downsample" task define as:
 ```json
 {
    "chunk_path": "gs://neuroglancer/zfish_v0/image/40_40_45/0-64_0-64_0-64",
-   "info_path": "gs://neuroglancer/zfish_v0/image/info"
+   "layer_path": "gs://neuroglancer/zfish_v0/image"
 }
 ```
 Will pull 8 chunks from "gs://neuroglancer/zfish_v0/image/20_20_45/" convering a volume of 128^3 and downsampling it and save it in the chunk_path.
@@ -49,7 +49,7 @@ An example of a "mesh" task:
 {
    "chunk_key": "gs://neuroglancer/zfish_v0/segmentation/5_5_45",
    "chunk_position": "0-1024_0-1024_0-128",
-   "info_path":  "gs://neuroglancer/zfish_v0/segmentation/info",
+   "layer_path":  "gs://neuroglancer/zfish_v0/segmentation",
    "lod": 0,
    "simplification":5,
    "segments": []
@@ -57,7 +57,7 @@ An example of a "mesh" task:
 ```
 * "chunk_key is a path to an scale level, so that you can start meshing from a downsample segmentation for faster processing but where very thin objects might get lost.
 * "chunk_position" specifies the size and location of the chunks to process, the bigger it is the most memory it will be required.
-* "info_path" path to the info file to find which other scales are available.
+* "layer_path" path to the layer to find which other scales are available.
 * "lod": so far neuroglancer supports only one level of detail for meshes.
 * "simplification": 0 means no simplification, and 10 is the maximum where most detail is lost.
 * "segments": is a list of ids that are presents in the chunk being processed and that we want to produce meshes for, if empty all meshes are produced.
@@ -69,8 +69,8 @@ An example of a "MeanGraph" task is:
 ```json
 {
    "chunk_position": "0-1024_1024-2048_0-128",
-   "info_path_affinities":  "gs://neuroglancer/zfish_v0/affinities/info",
-   "info_path_segmentation":  "gs://neuroglancer/zfish_v0/segmentation/info",
+   "layer_path_affinities":  "gs://neuroglancer/zfish_v0/affinities",
+   "layer_path_segmentation":  "gs://neuroglancer/zfish_v0/segmentation",
 }
 ```
 When creating mean affinities region graphs it is also required to have a two pixel overlap when processing the chunks.
@@ -82,8 +82,8 @@ An example of a "Watershed" task is:
 {
    "chunk_position": "0-1024_1024-2048_0-128",
    "crop_position": "128-896_128-896_16-112",
-   "info_path_affinities": "gs://neuroglancer/zfish_v0/affinities/info",
-   "info_path_segmentation": "gs://neuroglancer/zfish_v0/segmentation/info",
+   "layer_path_affinities": "gs://neuroglancer/zfish_v0/affinities",
+   "layer_path_segmentation": "gs://neuroglancer/zfish_v0/segmentation",
    "high_threshold": 0.99,
    "low_threshold": 0.1,
    "merge_threshold": 0.3,   
@@ -106,7 +106,7 @@ the result is more similar to the global transform.<br>
 As every other task, the output position saved to the segmentation layer has to be an integral number
 of the underlying chunks and be grid aligned. If two tasks are specified to run to the same underlying
 chunk the output with depend on the order of execution of the tasks which is highly undesirable. The underlying
-chunks position and sizes are defined in "info_path_segmentation".
+chunks position and sizes are defined in "layer_path_segmentation".
 
 Advance levels of wizardly are required to choose the otherthresholds and sizes:
 * "high_threshold": affinities larger than this value are considered infinity, which
