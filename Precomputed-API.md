@@ -71,7 +71,7 @@ each subvolume is at most `chunk_size` but may be truncated to fit within the di
 volume.  Each subvolume is conceptually a 4-dimensional `[x, y, z, channel]` array.
 
 ## Chunk encoding
-
+Each of the encoding bellow can be gzipped, but gzip is not a valid encoding by itself.
 The encoding of the subvolume data in each chunk file depends on the value of the `"encoding"`
 property specified for the particular scale in the `info` JSON file.
 
