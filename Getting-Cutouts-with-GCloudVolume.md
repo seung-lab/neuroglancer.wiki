@@ -7,9 +7,9 @@ Installation
 2. install virtualenv
 3. cd $NGHOME/python
 4. virtualenv venv
-5. Add `export PYTHONPATH="$NGHOME/python:$PYTHONPATH"` to the bottom of $NGHOME/venv/bin/activate 
+5. Add `export PYTHONPATH="$NGHOME/python:$PYTHONPATH"` to the bottom of $NGHOME/venv/bin/activate
 6. `source venv/bin/activate`
-7. pip install -r requirements.txt
+7. pip install -r requirements.txt (make sure pip is updated to most recent version as older versions don't work well with some of the dependencies in requirements.txt)
 
 Now you have neuroglancer and associated libraries installed.
 You'll now need to acquire gsutil, the google cloud sdk, and log in to gcloud.
@@ -32,7 +32,7 @@ Reading Images with GCloudVolume
     vol = GCloudVolume('s1_v0', 'segmentation', 1, cache_files=True)
 
     # indexes are in terms of mip level, so 1 pixel at mip 1 is 2 pixels at mip 0 for isotropic datasets
-    segmentation = vol[:,:,:] 
+    segmentation = vol[:,:,:]
 
 The files will download in `./staging/gcloud/$DATASET/$LAYER/$MIP/`. The second time you access a chunk that's saved on disk, it will use disk rather than the file.
 
@@ -46,9 +46,9 @@ Let's say you are manipulating a dataset and you want to save a sector of proces
      from volumes import GCloudVolume
 
      # img is a 3D or 4D (for multichannel) numpy array
-     # offset is an x,y,z tuple like (10,2,7) 
-     img, offset = get_processed_image() 
- 
+     # offset is an x,y,z tuple like (10,2,7)
+     img, offset = get_processed_image()
+
      vol = GCloudVolume('mydataset', layer='segmentation', mip=0)
 
      vol.upload_image(img, offset)
@@ -61,7 +61,7 @@ Updating Info Files
 You can also use GCloudVolume to edit the info metadata files that drive neuroglancer and the ingestion process.
 
      from volumes import GCloudVolume
- 
+
      vol = GCloudVolume('mydataset', layer='segmentation', mip=0)
 
      vol.info['$MYATTR'] = $MYVALUE
@@ -83,6 +83,3 @@ You can get lots of helpful information about the volume from:
     vol.underlying # e.g. (64,64,64)
     vol.shape # size of dataset e.g. (2048, 2048, 256)
     vol.downsample_ratio
-
-
-
