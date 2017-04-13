@@ -17,7 +17,7 @@
 
 The idea is that this should make our work go more smoothly because we have already agreed on the goal of each task, and the general approach on how to implement it, and the importance of each task. This should make merging easier and it should also make it easier for more people to participate.
 
-Amusingly, our people powered pipeline has similarities to our computing cloud task queue architecture.
+Amusingly, our people powered pipeline has similarities to our cloud computing task queue architecture.
 
 ## Commit Messages
 Following JMS, we generally try to follow the commit conventions of the AngularJS team: https://gist.github.com/stephenparish/9941e89d80e2bc58a153 
