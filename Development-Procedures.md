@@ -18,5 +18,6 @@ Meaning that merging should be easier
 * When is code reviewing necessary?
 * How many reviewers are necessary and how to choose them?
 * How many commits should be in a Pull Requests?
+* Small or Large Pull Requests?
 
 
