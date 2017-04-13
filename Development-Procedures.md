@@ -6,11 +6,11 @@
 * Make our progress transparent, 
   so that anybody can see what we are currently developing and what will we do next
 
-## General procedure
-1. Create issues with possible things to work one, either bugs or possible improvements
-2. Comment on the possible ways of solving them, and once we agree we set them as ready to create a pull request out of it
-3. Use that project section to sort all the issues by importance
-4. When you need something to do, pop the most important issue
+## Allocating Work
+1. Create issues with possible things to work one, either bugs or possible improvements.
+2. Comment on the possible ways of solving them, and once we agree we set them as ready to create a pull request out of it.
+3. Use that project section to sort all the issues by importance.
+4. When you need something to do, pop the most important issue by moving it into your [kanban](https://github.com/seung-lab/neuroglancer/projects/1) queue.
 
 We have already agreed on the goal of each task, and the general approach on how to implement it.
 This should make merging easier.
