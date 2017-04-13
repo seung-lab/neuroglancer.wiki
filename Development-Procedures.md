@@ -1,8 +1,8 @@
 ## Goals
-* Focus our work on tasks that have the biggest benefits for the lab
-* Improve the quality of our code
-* Learn from each other
-* Make pull request merging more straight forward
+* Focus our work on tasks that have the biggest benefits for the lab.
+* Improve the quality of our code.
+* Learn from each other.
+* Make pull request merging more straight forward.
 * Make our progress transparent, 
   so that anybody can see what we are currently developing and what will we do next
 
