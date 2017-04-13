@@ -12,8 +12,8 @@
 3. Once we agree on a course of action, tag the issue with a label that indicates it's ready for work.
 4. We collectively decide on how to prioritize tasks. Any such meetings may be referred to as a session of the "Cloud Council". The council sessions should result in an ordering of tasks in the TODO section of the Pipeline project.
 5. When you need something to do, pop the most important issue by moving it into the "In Progress" [Kanban](https://github.com/seung-lab/neuroglancer/projects/1) queue.
-6. When you finish your work, move the task into the "Completed" section of the Kanban queue.
-7. The council will periodically clear the "Completed" section.
+6. When you finish your work, move the task into the "Done" section of the Kanban queue.
+7. The council will periodically clear the "Done" section.
 
 The idea is that this should make our work go more smoothly because we have already agreed on the goal of each task, and the general approach on how to implement it, and the importance of each task. This should make merging easier and it should also make it easier for more people to participate.
 
