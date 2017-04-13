@@ -4,7 +4,7 @@
 * Learn from each other.
 * Make pull request merging more straight forward.
 * Make our progress transparent, 
-  so that anybody can see what we are currently developing and what will we do next
+  so that anybody can see what we are currently developing and what will we do next.
 
 ## Allocating Work
 1. Create [Github Issues](https://github.com/seung-lab/neuroglancer/issues) with possible things to work on, either bugs or possible improvements.
