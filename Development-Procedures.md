@@ -20,5 +20,5 @@ This should make merging easier.
 * How many reviewers are necessary and how to choose them?
 * How many commits should be in a Pull Requests?
 * Small or Large Pull Requests?
-
+* Where are test require?
 
