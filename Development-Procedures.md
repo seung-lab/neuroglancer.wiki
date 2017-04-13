@@ -15,10 +15,25 @@
 We have already agreed on the goal of each task, and the general approach on how to implement it.
 This should make merging easier.
 
+## Commit Messages
+Following JMS, we generally try to follow the commit conventions of the AngularJS team: https://gist.github.com/stephenparish/9941e89d80e2bc58a153 
+
+## Unit Testing
+
+Our current philosophy on testing is that tests are valuable when valuable code is tested. For instance, UI code is often easy to evaluate for correctness (with the caveat that changes to global CSS can break things you didn't notice). However, algorithmic code absolutely needs tests. Algorithms are easy to screw up, are easy to test, and sometimes it's hard to tell that you did screw up until you run a giant job. The same goes for "engine" code.
+
+While it is sometimes popular to argue that everything must be tested, this has a few pernicious effects. When writing tests for everything, you over-invest on things that don't matter, and then you lock yourself into the status quo because it's a pain to change the tests. Code velocity is the life of a project. Tests should be written where they aid in preventing costly mistakes and make it easier to change code where it matters. On algorithms, changing a single symbol can be a high-wire act, so tests add velocity by making maintainers feel more comfortable and reduce the cost of retesting the code. On other code, changing the tests to accommodate the change can be more costly than the change (and getting it wrong). 
+
+### Policy
+
+Effective April 13, 2017, pull requests should contain a "Declaration of Testing Sufficiency" that concisely describes why the submitted code contains sufficient unit tests, the nature of any manual testing, or why automated testing is not necessary.
+
+Where technically feasible, unit testing should be integrated into TravisCI to ensure tests are run. 
+
 ## Frequent Answers
 * When is code reviewing necessary?
 * How many reviewers are necessary and how to choose them?
 * How many commits should be in a Pull Requests?
 * Small or Large Pull Requests?
-* Where are test require?
+
 
