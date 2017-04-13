@@ -13,3 +13,10 @@ We then use that project section to sort all the issues by importance
 So when we need to work, we just pop the most important issue
 And we have already agreed on the goal of it, and the general approach on how to implement it
 Meaning that merging should be easier
+
+## Frequent Answers
+* When is code reviewing necessary?
+* How many reviewers are necessary and how to choose them?
+* How many commits should be in a Pull Requests?
+
+
