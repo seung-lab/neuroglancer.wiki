@@ -1,3 +1,13 @@
 ## AWS
 
-Download kobs and kubectl following this [instructions](https://github.com/kubernetes/kops/blob/master/docs/aws.md)
+Download kobs and kubectl following this [instructions](https://github.com/kubernetes/kops/blob/master/docs/aws.md).
+
+To setup credentials for the aws command line
+```
+aws configure
+```
+Go to https://console.aws.amazon.com/iam/home?region=us-east-1#/users <br>
+find your name<br>
+Click in security credentials, and then Create access key.<br>
+
+A kops user with the required permissions has already being created. (https://console.aws.amazon.com/iam/home?region=us-east-1#/users/kops?section=security_credentials)
