@@ -11,3 +11,5 @@ find your name<br>
 Click in security credentials, and then Create access key.<br>
 
 A kops user with the required permissions has already being created. (https://console.aws.amazon.com/iam/home?region=us-east-1#/users/kops?section=security_credentials)
+
+An state store bucket has already being created (https://console.aws.amazon.com/s3/buckets/neuroglancer-state-store/?region=us-east-1&tab=overview)
