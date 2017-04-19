@@ -1,3 +1,8 @@
+## Locally (useful for development)
+Install minicubes from https://github.com/kubernetes/minikube/releases<br>
+then https://kubernetes.io/docs/getting-started-guides/minikube/#instructions<br>
+
+
 ## AWS
 
 Download kobs and kubectl following this [instructions](https://github.com/kubernetes/kops/blob/master/docs/aws.md).
