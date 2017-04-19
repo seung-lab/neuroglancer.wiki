@@ -10,7 +10,7 @@ class ExampleTask(RegisteredTask)
         self.message = message
 
     def execute(self):
-        print (self.message)
+        print self.message
 
 if __name__ == '__main__':
     queue = TaskQueue()
