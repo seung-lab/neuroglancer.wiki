@@ -1,4 +1,6 @@
-save  /secrets/google-secret.json:
+We have to secret files which has to be stored with that precise path.
+
+/secrets/google-secret.json:
 ```json
 {
   "type": "service_account",
@@ -15,10 +17,15 @@ something long here
   "client_x509_cert_url": ""
 }
 ```
-save  /secrets/aws-secret.json:
+/secrets/aws-secret.json:
 ```json
 {
-   "AWS_ACCESS_KEY_ID":"",
+   "AWS_ACCESS_KEY_ID":""
    "AWS_SECRET_ACCESS_KEY":""
 }
+```
+
+### Mounting secrets inside your docker container
+```
+docker run -it -v /secrets:/secrets tartavull/neuroglancer bash
 ```
