@@ -29,3 +29,12 @@ something long here
 ```
 docker run -it -v /secrets:/secrets tartavull/neuroglancer bash
 ```
+### Make the credentials available in travis so that tests can be run
+```bash
+tar -czf credentials.tar.gz /secrets/google-secret.json /secrets/aws-secret.json
+travis login
+travis encrypt-file credentials.tar.gz --add
+credentials.tar.gz
+git add credentials.tar.gz.enc
+git add .travis.yml
+```
