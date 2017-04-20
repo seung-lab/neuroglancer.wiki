@@ -6,7 +6,7 @@ from neuroglancer.pipeline.taskqueue import TaskQueue, RegisteredTask
 
 class ExampleTask(RegisteredTask)
     def __init__(self, message):
-        super(Example, self).__init__(message)
+        super(ExampleTask, self).__init__(message)
         self.message = message
 
     def execute(self):
