@@ -28,7 +28,7 @@ Your task will be first serialize
 ```
 This json string will contain all the arguments to the constructor of your class.<br>
 
-A worker will receive this string and thanks to some meta-programming run: 
+A worker will receive this string and thanks to some meta-programming magic run: 
 `task = ExampleTask("Hello World")`
 
 Now the task is ready to be executed by the worker.
