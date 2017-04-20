@@ -1,4 +1,4 @@
-# Hello world task
+## Hello world task
 
 The following snippet will show you how to create the simplest of the tasks.
 ```python
@@ -17,5 +17,29 @@ if __name__ == '__main__':
     task = ExampleTask("Hello World")
     queue.insert(task)
 ```
+Your task will be pushed to a google cloud task, a container will get your task
+and run execute printing your message.<br>
+
+### Under the hood.
+Your task will be first serialize
+```bash
+>>> print task.serialize()
+{'message': 'Hello World', 'class': 'ExampleTask'}
+```
+This json string will contain all the arguments to the constructor of your class.<br>
+
+A worker will receive this string and thanks to some meta-programming run: 
+`task = ExampleTask("Hello World")`
+
+Now the task is ready to be executed by the worker.
+``` python
+try:
+  task.execute()
+  logging.info("success") # logging is sent to google cloud logging
+except:
+  logging.error() # send stack trace and other information to google cloud logging
+```
+
+
 
 
