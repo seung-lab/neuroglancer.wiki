@@ -39,6 +39,10 @@ try:
 except:
   logging.error() # send stack trace and other information to google cloud logging
 ```
+### I don't understand how does the worker know what to execute
+Forgot to mention, you have to push your new task to github.
+travis-ci will get your new commit and build a container image out of it.
+We can later use this image to spawn workers.
 
 
 
