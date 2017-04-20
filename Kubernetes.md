@@ -27,23 +27,7 @@ export KOPS_STATE_STORE=s3://neuroglancer-state-store
 ## Credentials
 ```console
 kubectl create secret generic key-secret \
---from-file=google-key=./client-secret.json \
---from-file=aws-key=./client-secret.json
+--from-file=google-secret.json=/secrets/google-secret.json \
+--from-file=aws-secret.json=/secrets/aws-secret.json
 ```
-where google-key file looks like:
-```json
-{
-  "type": "service_account",
-  "project_id": "",
-  "private_key_id": "",
-  "private_key": "-----BEGIN PRIVATE KEY-----
-something long here
----END PRIVATE KEY-----\n",
-  "client_email": "",
-  "client_id": "",
-  "auth_uri": "",
-  "token_uri": "",
-  "auth_provider_x509_cert_url": "",
-  "client_x509_cert_url": ""
-}
-```
+
