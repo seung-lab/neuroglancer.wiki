@@ -1,4 +1,4 @@
-We have to secret files which has to be stored with that precise path.
+We have two secret files which have to be stored with a precise path.
 
 /secrets/google-secret.json:
 ```json
@@ -29,6 +29,9 @@ something long here
 ```
 docker run -it -v /secrets:/secrets tartavull/neuroglancer bash
 ```
+
+If you want to run Kubernetes with secrets, consult this [link](https://github.com/seung-lab/neuroglancer/wiki/Kubernetes#credentials). 
+
 ### Make the credentials available in travis so that tests can be run
 ```bash
 tar -czf credentials.tar.gz /secrets/google-secret.json /secrets/aws-secret.json
