@@ -26,7 +26,7 @@ export KOPS_STATE_STORE=s3://neuroglancer-state-store
 
 ## Credentials
 ```console
-kubectl create secret generic key-secret \
+kubectl create secret generic secrets \
 --from-file=google-secret.json=/secrets/google-secret.json \
 --from-file=aws-secret.json=/secrets/aws-secret.json
 ```
