@@ -18,7 +18,7 @@ something long here
 save  /secrets/aws-secret.json:
 ```json
 {
-   "aws_access_key":"",
-   "aws_secret_key":""
+   "AWS_ACCESS_KEY_ID":"",
+   "AWS_SECRET_ACCESS_KEY":""
 }
 ```
