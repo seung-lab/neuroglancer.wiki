@@ -31,3 +31,6 @@ kubectl create secret generic secrets \
 --from-file=aws-secret.json=/secrets/aws-secret.json
 ```
 
+## Larger cluster
+If you have more than 50 pods, you might need to increase the number of domain name servers:
+`kubectl --namespace=kube-system scale deployment kube-dns --replicas=<NUM_YOU_WANT>`
