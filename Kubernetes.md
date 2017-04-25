@@ -97,7 +97,7 @@ Related "flannel:cni" and "kubernetes-master:cni"
 Deploy of bundle completed.
 ```
 
-You know have to wait until the cluster is read, look at the progress by running
+You now have to wait until the cluster is read, look at the progress by running
 ```bash
 $ watch -c juju status --color
 ```
