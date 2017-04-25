@@ -50,6 +50,63 @@ Controller machines are in the "controller" model.
 Initial model "default" added.
 ```
 
+Now that the controller is up, we can tell it to deploy a kubernetes cluster
+```bash
+$ juju deploy k8s-1cpu-1gpu-aws.yaml 
+Deploying charm "cs:~containers/easyrsa-8"
+added resource easyrsa
+Deploying charm "cs:~containers/etcd-29"
+added resource etcd
+added resource snapshot
+Deploying charm "cs:~containers/flannel-13"
+added resource flannel
+Deploying charm "cs:~containers/kubernetes-master-17"
+added resource kube-scheduler
+added resource kubectl
+added resource cdk-addons
+added resource kube-apiserver
+added resource kube-controller-manager
+application kubernetes-master exposed
+Deploying charm "cs:~containers/kubernetes-worker-22"
+added resource cni
+added resource kube-proxy
+added resource kubectl
+added resource kubelet
+application kubernetes-worker-cpu exposed
+Deploying charm "cs:~containers/kubernetes-worker-22"
+added resource kube-proxy
+added resource kubectl
+added resource kubelet
+added resource cni
+application kubernetes-worker-gpu exposed
+Related "kubernetes-master:cluster-dns" and "kubernetes-worker-cpu:kube-dns"
+Related "kubernetes-master:kube-control" and "kubernetes-worker-cpu:kube-control"
+Related "flannel:cni" and "kubernetes-worker-cpu:cni"
+Related "kubernetes-worker-cpu:certificates" and "easyrsa:client"
+Related "kubernetes-worker-cpu:kube-api-endpoint" and "kubernetes-master:kube-api-endpoint"
+Related "kubernetes-master:cluster-dns" and "kubernetes-worker-gpu:kube-dns"
+Related "kubernetes-master:kube-control" and "kubernetes-worker-gpu:kube-control"
+Related "flannel:cni" and "kubernetes-worker-gpu:cni"
+Related "kubernetes-worker-gpu:certificates" and "easyrsa:client"
+Related "kubernetes-worker-gpu:kube-api-endpoint" and "kubernetes-master:kube-api-endpoint"
+Related "kubernetes-master:certificates" and "easyrsa:client"
+Related "etcd:certificates" and "easyrsa:client"
+Related "kubernetes-master:etcd" and "etcd:db"
+Related "flannel:etcd" and "etcd:db"
+Related "flannel:cni" and "kubernetes-master:cni"
+Deploy of bundle completed.
+```
+
+You know have to wait until the cluster is read, look at the progress by running
+```bash
+$ watch -c juju status --color
+```
+
+Once it is ready, download the config file so that you can use kubectl
+```bash
+juju scp kubernetes-master/0:config ~/.kube/config
+```
+
 
 ## Credentials
 ```console
