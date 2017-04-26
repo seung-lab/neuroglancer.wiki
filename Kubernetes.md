@@ -107,7 +107,15 @@ Once it is ready, download the config file so that you can use kubectl
 juju scp kubernetes-master/0:config ~/.kube/config
 ```
 
-
+## Resource monitoring
+get grafana url
+```bash 
+kubectl cluster-info
+```
+get usrnema/password
+```bash
+kubectl config view
+```
 ## Credentials
 ```console
 kubectl create secret generic secrets \
