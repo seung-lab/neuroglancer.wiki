@@ -25,8 +25,7 @@ queue:
     - writer_email: {id}@developer.gserviceaccount.com 
 ```
 
-Download this file as queue.yaml
-and run
+Download this file as queue.yaml and run the following. Note that the name of the file and the top attribute `queue:` must match.
 ```
 gcloud app deploy queue.yaml   
 ```
