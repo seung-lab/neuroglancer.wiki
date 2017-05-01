@@ -3,7 +3,7 @@ queue:
 - name: test-pull-queue
   mode: pull
   acl:
-    - user_email: {id}@developer.gserviceaccount.com 
+    - user_email: {id}@developer.gserviceaccount.com
     - writer_email: {id}@developer.gserviceaccount.com 
 
 - name: pull-queue
@@ -19,6 +19,24 @@ queue:
     - writer_email: {id}@developer.gserviceaccount.com 
 
 - name: travis-pull-queue-2
+  mode: pull
+  acl:
+    - user_email: {id}@developer.gserviceaccount.com 
+    - writer_email: {id}@developer.gserviceaccount.com 
+
+- name: wms-test-pull-queue
+  mode: pull
+  acl:
+    - user_email: {id}@developer.gserviceaccount.com 
+    - writer_email: {id}@developer.gserviceaccount.com 
+
+- name: it-test-pull-queue
+  mode: pull
+  acl:
+    - user_email: {id}@developer.gserviceaccount.com 
+    - writer_email: {id}@developer.gserviceaccount.com 
+
+- name: jz-test-pull-queue
   mode: pull
   acl:
     - user_email: {id}@developer.gserviceaccount.com 
