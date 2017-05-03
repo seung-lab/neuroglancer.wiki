@@ -1,4 +1,4 @@
-```
+```python
 class SetEncodingTask(RegisteredTask):
     def __init__(self, layer_path, prefix):
         super(SetEncodingTask, self).__init__(layer_path, prefix)
