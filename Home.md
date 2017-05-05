@@ -19,6 +19,7 @@ Then specify the url to your data server.
 * `precomputed://https://storage.googleapis.com/neuroglancer/s1_v0/image` A server that follows the "precomputed" API to serve data. This data resides in google cloud storage in as bucket call neuroglancer all the files in the image "folder" need to be publicly available.If you are feeling lazy at typing you can equivalently write `precomputed://gs://neuroglancer/s1_v0/image`
 * `precomputed://https://storage.googleapis.com/neuroglancer/s1_v0/image` A server that follows the "precomputed" API to serve data. This data resides in google cloud storage in as bucket call neuroglancer all the files in the image "folder" need to be publicly available.If you are feeling lazy at typing you can equivalently write `precomputed://gs://neuroglancer/s1_v0/image`. *https* is a requirement for http2 which enables faster download of data chunks by reusing the same connection.
 * `precomputed://https://neuromancer-seung-import.appspot.com/blob/s1_v0/image` Similarly as before, but if the data in the "folder" is not publicly available, our server at `https://neuromancer-seung-import.appspot.com/blob` is allowed to served it to authorized users. If you don't want to type this much, you can equivalently write `precomputed://glance://s1_v0/image`
+* AWS S3 example: `precomputed://https://s3.amazonaws.com/neuroglancer/pinky40_v8/image`
 
 ### Completing the Name
 Name doesn't matter, choose something you like.
