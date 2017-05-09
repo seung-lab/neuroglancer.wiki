@@ -24,6 +24,29 @@ Then specify the url to your data server.
 ### Completing the Name
 Name doesn't matter, choose something you like.
 
+### Creating a Point or Synapse Layer
+
+There's no graphical support yet for this, but if you're comfortable modifying the neuroglancer URL, you can do it!
+
+Here's an example URL where we show the channel layer of the `golden_v0` dataset. Most of the URLs you will see will have other information to indicate such things as the camera pose as well but we skipped that here for simplicity:
+
+```
+https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}}
+```
+
+Now if you want to add a point layer, add the following layer JSON (with commas turned into underscores, ',' -> '_'):
+
+```
+_'NAMEOFLAYER':{'type':'synapse'_'points':[[$X,$Y,$Z]_[$X,$Y,$Z]]}
+```
+
+Note that NAMEOFLAYER can be whatever you want and you can specify any number of points. If you change the type to `synapse` you get a synapse layer. If you change it to `point`, you get a point layer. The major difference between them is that in a point layer, all points are the same color. In a synapse layer, every other point alternates color to indicate pre and post synaptic partners (and there's a line between them on some OS & browser combinations). 
+
+Here's an example of a finished URL:  
+
+```
+https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}_'points':{'type':'point'_'points':[[1020.5_1017_128]]}}_'navigation':{'pose':{'position':{'voxelSize':[4_4_40]_'voxelCoordinates':[1024_1024_128]}}_'zoomFactor':4}}
+```
 ## How to create self signed certificate for your local graph or state server.
 `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout privateKey.key -out certificate.crt`
 
