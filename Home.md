@@ -28,11 +28,10 @@ Name doesn't matter, choose something you like.
 
 There's no graphical support yet for this, but if you're comfortable modifying the neuroglancer URL, you can do it!
 
-Here's an example URL where we show the channel layer of the `golden_v0` dataset. Most of the URLs you will see will have other information to indicate such things as the camera pose as well but we skipped that here for simplicity:
+Here's an example URL where we show the channel layer of the `golden_v0` dataset. Most of the URLs you will see will have other information to indicate such things as the camera pose as well but we skipped that here for simplicity:  
 
-```
-https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}}
-```
+
+https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}}  
 
 Now if you want to add a point layer, add the following layer JSON (with commas turned into underscores, ',' -> '_'):
 
@@ -47,6 +46,7 @@ Here's an example of a finished URL:
 ```
 https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}_'points':{'type':'point'_'points':[[1020.5_1017_128]]}}_'navigation':{'pose':{'position':{'voxelSize':[4_4_40]_'voxelCoordinates':[1024_1024_128]}}_'zoomFactor':4}}
 ```
+
 ## How to create self signed certificate for your local graph or state server.
 `openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout privateKey.key -out certificate.crt`
 
