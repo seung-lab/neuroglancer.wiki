@@ -17,7 +17,7 @@ class SetEncodingTask(RegisteredTask):
 
 If you set your amazon credentials in your ~/.boto file, you can use `gsutil` instead.  
 
-`gsutil -m setmeta -h 'Content-Encoding:gzip' s3://neuroglancer/DATASET/LAYER/KEY/**
+`gsutil -m setmeta -h 'Content-Encoding:gzip' s3://neuroglancer/DATASET/LAYER/KEY/**`
 
 
 
