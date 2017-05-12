@@ -4,9 +4,9 @@
 
 # Safety
 
-By default, a storage instance spawns with a number of threads. Unfortunately, the __del__ method of the storage object is called inconsistently (probably because of the timing of garbage collection). This means that you should clean up after you are finished with a storage object. There are three methods for cleaning up, one of which is preferred:  
+By default, a storage instance spawns with a number of threads. Unfortunately, the __del__ method of the storage object is called inconsistently (probably because of the timing of garbage collection). This means that you should clean up after you are finished with a storage object. There are three methods for cleaning up:  
 
-1. `with` statement
+1. `with` statement (preferred)
 ```
 with Storage(...) as stor:
    stor.put_file(...)
