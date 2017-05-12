@@ -2,6 +2,30 @@
 
 `Storage` provides (python) multithreading capability to accelerate uploads and downloads on http1 connections. You can set the number of threads to use. 0 threads means run everything on the main program thread. If you use too many (between 64 to 128 on the test machine below) it will crash.
 
+# Safety
+
+By default, a storage instance spawns with a number of threads. Unfortunately, the __del__ method of the storage object is called inconsistently (probably because of the timing of garbage collection). This means that you should clean up after you are finished with a storage object. There are three methods for cleaning up, one of which is preferred:  
+
+1. `with` statement
+```
+with Storage(...) as stor:
+   stor.put_file(...)
+```
+
+2. storage.kill_threads()
+
+```
+storage = Storage(...)
+files = storage.get_files(...)
+storage.kill_threads()
+```
+
+3. No threads (no cleanup necessary)
+
+```
+storage = Storage(..., n_threads=0)
+```
+
 # `get_files` Download Performance 
 
 We tested `get_files` on a dual core (NB: python threads only use a single core) 2014 Macbook Pro, 2.4 GHz on a decent wireless connection with SSD. 
