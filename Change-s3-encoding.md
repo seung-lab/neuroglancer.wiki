@@ -19,6 +19,8 @@ If you set your amazon credentials in your ~/.boto file, you can use `gsutil` in
 
 `gsutil -m setmeta -h 'Content-Encoding:gzip' s3://neuroglancer/DATASET/LAYER/KEY/**`
 
+https://cloud.google.com/storage/docs/gsutil/commands/setmeta
+
 
 
 
