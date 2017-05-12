@@ -2,7 +2,7 @@
 
 `Storage` provides (python) multithreading capability to accelerate uploads and downloads on http1 connections. You can set the number of threads to use. 0 threads means run everything on the main program thread. If you use too many (between 64 to 128 on the test machine below) it will crash.
 
-# Safety
+# Thread Disposal
 
 By default, a storage instance spawns with a number of threads. Unfortunately, the __del__ method of the storage object is called inconsistently (probably because of the timing of garbage collection). This means that you should clean up after you are finished with a storage object. There are three methods for cleaning up:  
 
