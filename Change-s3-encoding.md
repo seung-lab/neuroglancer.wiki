@@ -12,3 +12,13 @@ class SetEncodingTask(RegisteredTask):
         s3i.apply_gzip_encoding(self.prefix)
 
 ```
+
+# gsutil 
+
+If you set your amazon credentials in your ~/.boto file, you can use `gsutil` instead.  
+
+`gsutil -m setmeta -h 'Content-Encoding:gzip' s3://neuroglancer/DATASET/LAYER/KEY/**
+
+
+
+
