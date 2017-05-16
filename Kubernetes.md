@@ -142,3 +142,5 @@ kubectl --namespace=kube-system scale deployment kube-dns --replicas=<NUM_YOU_WA
 You can also try tuning the autoscaler parameters:
 
 `kubectl edit configmap kube-dns-autoscaler --namespace=kube-system`
+
+Read more here: https://kubernetes.io/docs/tasks/administer-cluster/dns-horizontal-autoscaling/#tuning-autoscaling-parameters
