@@ -124,5 +124,21 @@ kubectl create secret generic secrets \
 ```
 
 ## Larger cluster
-If you have more than 50 pods, you might need to increase the number of domain name servers:
-`kubectl --namespace=kube-system scale deployment kube-dns --replicas=<NUM_YOU_WANT>`
+If you have more than 50 pods, you might need to increase the number of domain name servers.
+If you do `kubectl get deployment --namespace=kube-system` you can see how many `kube-dns` and `kube-dns-autoscaler` pods are available. The autoscaler should _in theory_ keep up with demand, but we've seen that the default scaling parameter is not sufficient. You'll know this if you see lots of errors like:
+
+- Temporary failure in name resolution
+- GAXError
+- Server not found
+- NewConnectionError
+- etc
+
+To take manual control, first disable the autoscaler, then scale the kube-dns pods. If you don't disable the autoscaler, it will reset it right back.
+
+```
+kubectl --namespace=kube-system scale deployment kube-dns-autoscaler --replicas=0
+kubectl --namespace=kube-system scale deployment kube-dns --replicas=<NUM_YOU_WANT>
+```
+You can also try tuning the autoscaler parameters:
+
+`kubectl edit configmap kube-dns-autoscaler --namespace=kube-system`
