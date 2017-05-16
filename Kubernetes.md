@@ -144,3 +144,5 @@ You can also try tuning the autoscaler parameters:
 `kubectl edit configmap kube-dns-autoscaler --namespace=kube-system`
 
 Read more here: https://kubernetes.io/docs/tasks/administer-cluster/dns-horizontal-autoscaling/#tuning-autoscaling-parameters
+
+Anecdotally, with 60 16 core machines downsampling, it seemed that nearly every time I increased the number of DNS nodes the tasks leased increased. I (wms) ended up doing 100 DNS kubes on 61 machines with 960 pods. I'm sure there's some inefficiency in there, but it seemed to work.
