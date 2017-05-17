@@ -42,7 +42,7 @@ We now have a dozen tasks, the most complex being Jonathan's Stage 3, which iter
 * Better profiling to see RAM,CPU, network usage per task.
 * Workers that scale with the number of tasks in the queue, making all of them run in an hour or less.
 
-# human intervention
+# Human Intervention
 Splitting and merging of supervoxels works for small volumes.
 For large volumes we need to scale the graph server and the meshes.
 The graph server could be scale using a graph for every chunk, as it was done
