@@ -13,6 +13,9 @@ We now have a dozen tasks, the most complex being Jonathan's stage 3. Which iter
 * Most tasks fetches data, do some processing, and saves data. Let a processor fetch next task data while doing processing.
 * Task composition, reduce IO operations by composing tasks which depends on same data. for example, run chunk watershed 
 * Better profiling to see RAM,CPU, network usage per task.
+* Workers that scale with the number of tasks in the queue, making all of them run in an hour or less.
+
+# human intervention
 
 
 
