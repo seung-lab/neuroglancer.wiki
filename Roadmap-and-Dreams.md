@@ -19,7 +19,7 @@ We now have a dozen tasks, the most complex being Jonathan's stage 3. Which iter
 Splitting and merging of supervoxels works for small volumes.
 For large volumes we need to scale the graph server and the meshes.
 The graph server could be scale using a graph for every chunk, as it was done
-for jonanthan's stage 3 task.
+for jonanthan's stage 3 task.</br>
 Meshes might require simultaneous use of to layers, one of the raw supervoxels and
 one of the merged ones. Tasks can be used to do real time remeshing.
 Level of details for meshes, when the last once is just skeletons
