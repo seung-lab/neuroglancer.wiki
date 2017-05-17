@@ -8,7 +8,7 @@ The neuroglancer pipeline was born of necessity. We needed a way to ingest datas
 Within a week or two of this success, we wanted to add meshing to digest.py, but we needed a 1 pixel overlap for marching cubes, but the scripts became really ugly working with awkward rectangular chunks of the dataset. This necessitated the creation of `GCloudVolue` and later `Precomputed` to allow arbitrary cutouts of a dataset. Performing meshing using a cutout simplified the code significantly. 
 
 ![Neuroglancer Pipeline](https://www.dropbox.com/s/r7x2r5iqeev5yag/neuroglancer-history.jpg?dl=1)
-> Above: An Early Design of the Pipeline drawn in the Secret Spot
+> Above: An early design of the pipeline drawn in the Secret Spot
 
 Eventually, we wanted to ingest s1 using the titan, but it took forever (we had the option to process a 1TB hdf5 or many little hdf5s). We created a task system using the Google Cloud Task Pull Queue API, bundled digest.py into a docker container, and used kubernetes to run them on Google's infrastructure.
 
