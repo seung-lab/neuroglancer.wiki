@@ -31,6 +31,7 @@ We now have a dozen tasks, the most complex being Jonathan's Stage 3, which iter
 - Quantize: Visualize affinities by creating an 8-bit version of one channel 
 - Transfer: Convert a source dataset into a destination dataset, e.g. s3->gs, rechunking, changing encoding
 - Watershed: Create agglomerations of affinities
+- Remap: Remap watershed output using agglomeration results
 - BigArray: Import BigArray data into Neuroglancer format
 - HyperSquare: Import Hypersquare data into Neuroglancer format
 - .. and more!
