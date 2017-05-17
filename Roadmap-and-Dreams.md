@@ -1,8 +1,9 @@
 # Pipeline history
-We first develop an ingest.py and digest.py, the former would upload chunks to google cloud and the second one would downsample them. We would run ingest.py from our laptop and many copies of digest on the titans.
-Later on, we wanted to add meshing to digest.py, but we needed a 1 pixel overlap for marching cubes, so the scripts became really ugly.That's why we made the abstraction of a task.
+The neuroglancer pipeline was born of necessity. We needed a way to ingest datasets in hdf5 and other formats lying around the lab. We first developed ingest.py and digest.py, the former would upload chunks to google cloud and the second one would downsample them. We would run ingest.py from our laptop and many copies of digest on the titans, and it was good.
 
-When we wanted to ingest s1 using the titan was taking forever, we had to bundle digest.py into a docker container and used kubernetes to run them.
+Within a week or two of this success, we wanted to add meshing to digest.py, but we needed a 1 pixel overlap for marching cubes, but the scripts became really ugly working with awkward rectangular chunks of the dataset. This necessitated the creation of GCloudVolue and later Precomputed to allow arbitrary cutouts of a dataset. Performing meshing using a cutout simplified the code significantly. 
+
+When we wanted to ingest s1 using the titan was taking forever (there was a 1Tb hdf5 or many little hdf5s to choose from). We created a task system using the Google Cloud Task Pull Queue API, bundled digest.py into a docker container, and used kubernetes to run them. 
 
 After that, we were trying to help on watershed, so we created a watershed tasks, and we had to add support for storing data and running computation on AWS.
 
