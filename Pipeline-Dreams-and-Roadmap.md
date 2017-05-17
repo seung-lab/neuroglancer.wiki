@@ -12,7 +12,7 @@ Above: An Early Design of the Pipeline drawn in the Secret Spot
 
 Eventually, we wanted to ingest s1 using the titan, but it took forever (we had the option to process a 1TB hdf5 or many little hdf5s). We created a task system using the Google Cloud Task Pull Queue API, bundled digest.py into a docker container, and used kubernetes to run them on Google's infrastructure.
 
-After that, we were backstopping Watershed so we created watershed tasks and we had to add support storing data and running computations on AWS and S3. While we later learned that `gsutil`, our previously preferred way to download data from Google Storage, could be used with S3, it was either slow (`-c` mode) or didn't play nice with other pods (`-m` mode). We created multithreaded `Storage` as an abstraction over Google Storage, Amazon S3, and local filesystems to enable high speed uploads/downloads that play nice with other pods, 
+After that, we were backstopping Watershed. We created watershed tasks and supported storing data and running computations on AWS/S3. While we later learned that `gsutil`, our previously preferred way to download data from Google Storage, could be used with S3, it was either slow (`-c` mode) or didn't play nice with other pods (`-m` mode). We created multithreaded `Storage` as an abstraction over Google Storage, Amazon S3, and local filesystems to enable high speed uploads/downloads that play nice with other pods, 
  is easy to write functional tests for, and is easy to use in native Python code, and doesn't have to serialize to disk.
 
 We now have a dozen tasks, the most complex being Jonathan's Stage 3, which iteratively runs two covnets and acquires locks for modifying adjacent chunk's region graphs.
