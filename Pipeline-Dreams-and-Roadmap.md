@@ -41,6 +41,7 @@ We now have a dozen tasks, the most complex being Jonathan's Stage 3, which iter
 * Task composition, reduce IO operations by composing tasks which depends on same data. for example, run chunk watershed 
 * Better profiling to see RAM,CPU, network usage per task.
 * Workers that scale with the number of tasks in the queue, making all of them run in an hour or less.
+* Create meshes load as quickly and in as much detail as the Museum.
 
 # Human Intervention
 Splitting and merging of supervoxels works for small volumes.
@@ -51,7 +52,7 @@ for Jonanthan's Stage 3 task.
 
 Meshes might require simultaneous use of two layers, one of the raw supervoxels and
 one of the merged ones. Tasks can be used to do real time remeshing.
-Level of details for meshes, when the last once is just skeletons
+Level of details for meshes, where the least detailed one is just skeletons
 is likely to be necessary as well.
 
 
