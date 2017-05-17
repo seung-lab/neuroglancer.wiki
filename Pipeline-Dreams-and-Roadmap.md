@@ -1,6 +1,6 @@
 # Vision
 
-Make all datasets in the lab accessible, visible, easily computable, and reconstructable by anyone in the lab.
+Make all datasets in the lab accessible, visible, easily computable, hackable, and reconstructable by anyone in the lab. 
 
 # History
 The neuroglancer pipeline was born of necessity. We needed a way to ingest datasets in hdf5 and other formats lying around the lab. We first developed ingest.py and digest.py, the former would upload chunks to google cloud and the second one would downsample them. We would run ingest.py from our laptop and many copies of digest on the titans, and it was good.
@@ -17,9 +17,23 @@ After that, we were backstopping Watershed so we created watershed tasks and we 
 
 We now have a dozen tasks, the most complex being Jonathan's Stage 3, which iteratively runs two covnets and acquires locks for modifying adjacent chunk's region graphs.
 
+# Current Capabilities
+
+1. Any dataset in Google Storage or S3 can be visualized
+2. Can run arbitrary processes on arbitrary chunks of datasets
+
 # Supported Tasks
 
-- Ingest: Import H
+- Ingest: Import HDF5 into Neuroglancer format
+- Downsample: Make large datasets easy to visualize zoomed out and assist in making computations that don't require high resolution by providing a low res dataset version
+- Mesh: Create meshes for 3D visualization
+- MeshManifest: Secondary processing of meshes to label which mesh fragments belong together
+- Quantize: Visualize affinities by creating an 8-bit version of one channel 
+- Transfer: Convert a source dataset into a destination dataset, e.g. s3->gs, rechunking, changing encoding
+- Watershed: Create agglomerations of affinities
+- BigArray: Import BigArray data into Neuroglancer format
+- HyperSquare: Import Hypersquare data into Neuroglancer format
+- .. and more!
 
 # Dreams
 * Support for dependencies between tasks
