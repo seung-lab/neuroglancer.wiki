@@ -5,7 +5,7 @@ Make all datasets in the lab accessible, visible, easily computable, hackable, a
 # History
 The neuroglancer pipeline was born of necessity. We needed a way to ingest datasets in hdf5 and other formats lying around the lab. We first developed ingest.py and digest.py, the former would upload chunks to google cloud and the second one would downsample them. We would run ingest.py from our laptop and many copies of digest on the titans, and it was good.
 
-Within a week or two of this success, we wanted to add meshing to digest.py, but we needed a 1 pixel overlap for marching cubes, but the scripts became really ugly working with awkward rectangular chunks of the dataset. This necessitated the creation of `GCloudVolue` and later `Precomputed` to allow arbitrary cutouts of a dataset. Performing meshing using a cutout simplified the code significantly. 
+Within a week or two of this success, we wanted to add meshing to digest.py, but we needed a 1 pixel overlap for marching cubes, but the scripts became really ugly working with awkward rectangular chunks of the dataset. This necessitated the creation of `GCloudVolume` and later `Precomputed` to allow arbitrary cutouts of a dataset. Performing meshing using a cutout simplified the code significantly. 
 
 ![Neuroglancer Pipeline](https://www.dropbox.com/s/r7x2r5iqeev5yag/neuroglancer-history.jpg?dl=1)
 > Above: An early design of the pipeline drawn in the Secret Spot
