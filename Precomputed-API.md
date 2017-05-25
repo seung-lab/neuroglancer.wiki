@@ -95,7 +95,7 @@ of the image corresponds to the flattened `[x, y, z]` Fortran-order representati
 ### `"compressed_segmentation"` encoding
 
 The subvolume data for the chunk is encoded using the multi-channel
-format [compressed segmentation format](/src/neuroglancer/sliceview/compressed_segmentation).  The
+format [compressed segmentation format](https://github.com/seung-lab/neuroglancer/wiki/Compressed-Segmentation-Format).  The
 `"data_type"` must be either `"uint32"` or `"uint64"`.  The compression block size is specified by
 the `"compressed_segmentation_block_size"` property in the `info` JSON file.
 
