@@ -17,7 +17,8 @@ def create_layer(layer_name, data):
 
 
 if __name__ == '__main__':
-    random_data = np.random.randint(255, size=(1024,1024,128,1), dtype=np.uint8) #x,y,z,channels
+    #x,y,z,channels
+    random_data = np.random.randint(255, size=(1024,1024,128,1), dtype=np.uint8) 
     create_layer('image', random_data)
 ```
 
