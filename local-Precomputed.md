@@ -3,7 +3,8 @@ Create a local layer by modifying this script
 import numpy as np
 
 from neuroglancer.pipeline import Storage, Precomputed
-from neuroglancer.pipeline.task_creation import (upload_build_chunks, create_info_file_from_build,
+from neuroglancer.pipeline.task_creation import (upload_build_chunks,
+    create_info_file_from_build,
     MockTaskQueue, create_ingest_task)
 
 def create_layer(layer_name, data):
