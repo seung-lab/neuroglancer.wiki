@@ -3,7 +3,8 @@ Create a local layer by modifying this script
 import numpy as np
 
 from neuroglancer.pipeline import Storage, Precomputed
-from neuroglancer.pipeline.task_creation import (upload_build_chunks, create_info_file_from_build,
+from neuroglancer.pipeline.task_creation import (upload_build_chunks,
+    create_info_file_from_build,
     MockTaskQueue, create_ingest_task)
 
 def create_layer(layer_name, data):
@@ -11,7 +12,8 @@ def create_layer(layer_name, data):
 
     upload_build_chunks(storage, random_data)
     # Jpeg encoding is lossy so it won't work
-    create_info_file_from_build(storage, layer_type= 'image', encoding="raw", force_chunk=[64,64,64])
+    create_info_file_from_build(storage, layer_type= 'image', encoding="raw",
+    force_chunk=[64,64,64])
     create_ingest_task(storage, MockTaskQueue())
 
 
