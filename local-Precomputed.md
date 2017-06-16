@@ -44,7 +44,8 @@ class CORSRequestHandler (SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     httpd = BaseHTTPServer.HTTPServer(('localhost', 4443), CORSRequestHandler)
-    httpd.socket = ssl.wrap_socket (httpd.socket, certfile='./server.pem', server_side=True)
+    httpd.socket = ssl.wrap_socket (httpd.socket, certfile='./server.pem',
+    server_side=True)
     httpd.serve_forever()
 ```
 
