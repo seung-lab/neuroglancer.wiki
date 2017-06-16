@@ -11,7 +11,8 @@ def create_layer(layer_name, data):
 
     upload_build_chunks(storage, random_data)
     # Jpeg encoding is lossy so it won't work
-    create_info_file_from_build(storage, layer_type= 'image', encoding="raw", force_chunk=[64,64,64])
+    create_info_file_from_build(storage, layer_type= 'image', encoding="raw",
+    force_chunk=[64,64,64])
     create_ingest_task(storage, MockTaskQueue())
 
 
@@ -54,7 +55,8 @@ class CORSRequestHandler (SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     httpd = BaseHTTPServer.HTTPServer(('localhost', 4443), CORSRequestHandler)
-    httpd.socket = ssl.wrap_socket (httpd.socket, certfile='./server.pem', server_side=True)
+    httpd.socket = ssl.wrap_socket (httpd.socket, certfile='./server.pem',
+    server_side=True)
     httpd.serve_forever()
 ```
 
