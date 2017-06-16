@@ -54,7 +54,7 @@ https://localhost:4443
 
 
 You can now open https://neuromancer-seung-import.appspot.com/
-and create a layer `precomputed://https://localhost:4443/layer_name
+and create a layer `precomputed://https://localhost:4443/layer_name`
 
 
 
