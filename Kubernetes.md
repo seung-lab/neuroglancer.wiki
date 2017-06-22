@@ -123,6 +123,13 @@ kubectl create secret generic secrets \
 --from-file=aws-secret.json=/secrets/aws-secret.json
 ```
 
+```
+kubectl create secret generic secrets \
+--from-file=google-secret.json=/secrets/google-secret.json \
+--from-file=aws-secret.json=/secrets/aws-secret.json \
+--from-file=boss-secret.json=/secrets/boss-secret.json
+```
+
 ## Larger cluster
 If you have more than 50 pods, you might need to increase the number of domain name servers.
 If you do `kubectl get deployment --namespace=kube-system` you can see how many `kube-dns` and `kube-dns-autoscaler` pods are available. The autoscaler should _in theory_ keep up with demand, but we've seen that the default scaling parameter is not sufficient. You'll know this if you see lots of errors like:
