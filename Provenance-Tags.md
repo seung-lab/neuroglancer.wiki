@@ -21,3 +21,8 @@ From time to time, we'll run a script `neuroglancer/pipeline/scripts/validate_pr
 ## Why not add these fields to an info file?
 
 There are two reasons. The first is that the info file is used to drive lots of processes, so it's likely to get mangled by either a manual or automatic process (and then you'll lose all your carefully marked up metadata). The second is that it's also simpler to see which datasets haven't been labeled yet by visual inspection.
+
+## What about dataset level tags? These are just data layers.
+
+You're a sharp cookie! We have a format defined for the dataset, but we're still working on getting our software tools together for reading and writing to it. The fields we envision for the dataset level are the following:
+"dataset_name", "dataset_description", "organism", "imaged_date", "imaged_by", "owners"
