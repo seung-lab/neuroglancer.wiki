@@ -6,7 +6,7 @@ Here's an example `provenance` tag associated with `gs://neuroglancer/pinky40_v1
 
 ```
 {
-    "sources": [], 
+    "sources": [], # if it was e.g. a segmentation it would refer to the source image layer
     "owners": ["tmacrina@princeton.edu", "sseung@princeton.edu", "ws9@princeton.edu", "jingpeng@princeton.edu"],
     "processing": [
         {"method": "ingestion via ChunkFlow.jl", "by": "jingpeng@princeton.edu"}, 
