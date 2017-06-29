@@ -16,4 +16,8 @@ Here's an example `provenance` tag associated with `gs://neuroglancer/pinky40_v1
 }
 ```
 
-From time to time, we'll run a script `neuroglancer/pipeline/scripts/validate_provenance.py` that scans all of our datasets and finds missing provenance files and invalid formats.
+From time to time, we'll run a script `neuroglancer/pipeline/scripts/validate_provenance.py` that scans all of our datasets and finds missing provenance files and invalid formats. Once we have enough datasets labeled, we'll run the script via a cron job and output the results to slack if there are failures.
+
+## Why not add these fields to an info file?
+
+There are two reasons. The first is that the info file is used to drive lots of processes, so it's likely to get mangled by either a manual or automatic process (and then you'll lose all your carefully marked up metadata). The second is that it's also simpler to see which datasets haven't been labeled yet by visual inspection.
