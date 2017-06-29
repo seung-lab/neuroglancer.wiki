@@ -15,3 +15,5 @@ Here's an example `provenance` tag associated with `gs://neuroglancer/pinky40_v1
     "description": "Channel images of pinky40, aligned by Tommy Macrina (tmacrina@princeton.edu) and Dodam Ih (dih@princeton.edu)"
 }
 ```
+
+From time to time, we'll run a script `neuroglancer/pipeline/scripts/validate_provenance.py` that scans all of our datasets and finds missing provenance files and invalid formats.
