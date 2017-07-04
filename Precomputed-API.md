@@ -18,7 +18,10 @@ Within neuroglancer, a precomputed data source is specified using a URL of the f
 `precomputed://https://host/path/to/root/directory`.  If the data is being served from Google Cloud
 Storage (GCS), `precomputed://gs://bucket/path/to/root/directory` may be used as an alias for
 `precomputed://https://storage.googleapis.com/bucket/path/to/root/directory`.
-  
+
+# Getting started  
+For information on how to get set up using the Precomputed API, see the [README file in the python directory](https://github.com/seung-lab/neuroglancer/blob/master/python/README.md). 
+
 # `info` JSON file specification
 
 The root value must be an object with the following keys:
