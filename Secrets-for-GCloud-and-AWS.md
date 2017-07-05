@@ -1,4 +1,4 @@
-We have two secret files which have to be stored with a precise path.
+We have three secret files (one of which is less important) which have to be stored with a precise path.
 
 /secrets/google-secret.json:
 ```json
