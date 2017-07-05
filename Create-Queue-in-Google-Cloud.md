@@ -43,7 +43,7 @@ queue:
     - writer_email: {id}@developer.gserviceaccount.com 
 ```
 
-Download this file as queue.yaml and run the following. Note that the name of the file and the top attribute `queue:` must match. You can get {id} from /secrets/google-secrets.json
+Download this file as queue.yaml and run the following. Note that the name of the file and the top attribute `queue:` must match. Don't remove any item of the queuenames, otherwise the queue will be deleted and affect other people's usage! You can get {id} from /secrets/google-secrets.json
 ```
 gcloud app deploy queue.yaml   
 ```
