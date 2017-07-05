@@ -25,6 +25,15 @@ something long here
 }
 ```
 
+/secrets/boss-secret.json 
+```
+{
+    "protocol": "https",
+    "host": "api.theboss.io",
+    "token": "TOKEN"
+}
+```
+
 ### Mounting secrets inside your docker container
 ```
 docker run -it -v /secrets:/secrets tartavull/neuroglancer bash
