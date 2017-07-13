@@ -1,5 +1,7 @@
 If you are interested in getting arbitrary 3D multichannel image cutouts from Neuroglancer's Google Storage, follow this guide to get started.
 
+Note that everything is XYZ order except the python server!
+
 Installation
 ------------
 
