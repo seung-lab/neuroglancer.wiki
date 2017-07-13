@@ -32,7 +32,7 @@ Reading Images with GCloudVolume
     vol = GCloudVolume('s1_v0', 'segmentation', 1, cache_files=True)
 
     # indexes are in terms of mip level, so 1 pixel at mip 1 is 2 pixels at mip 0 for isotropic datasets
-    segmentation = vol[:,:,:]
+    segmentation = vol[x1:x2,y1:y2,z1:z2]
 
 The files will download in `./staging/gcloud/$DATASET/$LAYER/$MIP/`. The second time you access a chunk that's saved on disk, it will use disk rather than the file.
 
