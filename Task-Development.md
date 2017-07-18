@@ -34,6 +34,7 @@ A worker will receive this string and thanks to some meta-programming magic run:
 Now the task is ready to be executed by the worker.
 ``` python
 try:
+  task = queue.lease()
   task.execute()
   logging.info("success") # logging is sent to google cloud logging
 except:
