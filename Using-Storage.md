@@ -58,6 +58,8 @@ The version tested was commit 26b3606240ca66d7dbe6def33aab4dba7bb316be
 | S3      | 32       |   0.2419   |
 | S3      | 64       |   0.4772   |
 
+Chart: https://drive.google.com/file/d/0B1ZqbPNMA3DaTlNxTExIeFJxdVk/view?usp=sharing
+
 The code used to generate the tests is listed below. The command to run the test is:
 
 `py.test -s -v python/test/test_storage.py`  
