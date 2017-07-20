@@ -28,7 +28,7 @@ storage = Storage(..., n_threads=0)
 
 # `get_files` Download Performance 
 
-We tested `get_files` on a dual core (NB: python threads only use a single core) 2014 Macbook Pro, 2.4 GHz on a decent wireless connection with SSD. 
+We tested `get_files` on a dual core 2014 Macbook Pro, 2.4 GHz on a decent wireless connection with SSD. 
 
 The version tested was commit 26b3606240ca66d7dbe6def33aab4dba7bb316be
 
