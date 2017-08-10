@@ -2,6 +2,10 @@
 Install minicubes from https://github.com/kubernetes/minikube/releases<br>
 then https://kubernetes.io/docs/getting-started-guides/minikube/#instructions<br>
 
+### connect local kubectl with gcloud cluster
+
+`gcloud container clusters get-credentials your-cluster-name`
+
 
 ## Using kops
 
