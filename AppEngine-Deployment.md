@@ -1,3 +1,18 @@
+# Installation
+
+Excerpted from `.travis.yml`
+
+```
+~/neuroglancer$ npm install
+~/neuroglancer$ npm install --only=dev
+~/neuroglancer$ npm build-min # requires Java 8
+~/neuroglancer$ cp -r ./dist/min appengine/frontend/static/
+# Activate your virtual env here
+~/neuroglancer$ pip install -t ./appengine/frontend/lib -r ./appengine/frontend/requirements.txt 
+```
+
+# Deployment
+
 To deploy without waiting for travis to succeed:
 ```
 gcloud app deploy app.yaml --version=$BRANCHNAME --no-promote
