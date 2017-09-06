@@ -141,7 +141,7 @@ gcloud container clusters resize digest-cluster --size 30 --zone us-central1-a
 ```
 Resize deployment to size 30
 ```
-kubectl scale deployment digest 
+kubectl scale deployment digest --replicas=30
 ```
 To manually create/update docker image
 ```
