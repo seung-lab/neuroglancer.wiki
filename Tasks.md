@@ -137,7 +137,7 @@ kubectl logs digest-1115202986-dw9bc
 
 Resize cluster to size 30
 ```
-gcloud container clusters resize digest-cluster --size 30 --zone us-central1-a
+gcloud container clusters resize digest-cluster --size 30
 ```
 Resize deployment to size 30
 ```
