@@ -123,15 +123,15 @@ kubectl config view
 ## Credentials
 ```console
 kubectl create secret generic secrets \
---from-file=google-secret.json=/secrets/google-secret.json \
---from-file=aws-secret.json=/secrets/aws-secret.json
+--from-file=/secrets/google-secret.json \
+--from-file=/secrets/aws-secret.json
 ```
 
 ```
 kubectl create secret generic secrets \
---from-file=google-secret.json=/secrets/google-secret.json \
---from-file=aws-secret.json=/secrets/aws-secret.json \
---from-file=boss-secret.json=/secrets/boss-secret.json
+--from-file=/secrets/google-secret.json \
+--from-file=/secrets/aws-secret.json \
+--from-file=/secrets/boss-secret.json
 ```
 
 ## Larger cluster
