@@ -6,7 +6,8 @@
 Binary format:
 * 4 bytes little-endian unsigned int number of vertex
 * 4 bytes little-endian unsigned int number of edges
-* number of vertex * 3 float32 
+* number of vertex * 3 float32
+* vertex attributes (info file doesn't yet support specifying them)
 * number of edges  * 2 uint32
 ```
 
