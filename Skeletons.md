@@ -10,5 +10,6 @@ Binary format:
 * vertex attributes (info file doesn't yet support specifying them)
 * number of edges  * 2 uint32
 ```
+the filename is simply the segment ID. one file per object, no manifest file.
 
 ### Now when you click on a segment the skeleton will be displayed if available.
