@@ -121,17 +121,11 @@ get usrnema/password
 kubectl config view
 ```
 ## Credentials
-```console
-kubectl create secret generic secrets \
---from-file=/secrets/google-secret.json \
---from-file=/secrets/aws-secret.json
-```
-
 ```
 kubectl create secret generic secrets \
---from-file=/secrets/google-secret.json \
---from-file=/secrets/aws-secret.json \
---from-file=/secrets/boss-secret.json
+--from-file=$HOME/.cloudvolume/secrets/google-secret.json \
+--from-file=$HOME/.cloudvolume/secrets/aws-secret.json \
+--from-file=$HOME/.cloudvolume/secrets/boss-secret.json
 ```
 
 ## Larger cluster
