@@ -37,6 +37,7 @@ https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image
 Now if you want to add a point layer, add the following layer JSON (with commas turned into underscores, ',' -> '_'):
 
 ```
+_'NAMEOFLAYER':{'type':'pointAnnotation'_'points':[]}
 _'NAMEOFLAYER':{'type':'synapse'_'points':[[$X,$Y,$Z]_[$X,$Y,$Z]]}
 ```
 
@@ -45,7 +46,7 @@ Note that NAMEOFLAYER can be whatever you want and you can specify any number of
 Here's an example of a finished URL:  
 
 ```
-https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}_'points':{'type':'point'_'points':[[1020.5_1017_128]]}}_'navigation':{'pose':{'position':{'voxelSize':[4_4_40]_'voxelCoordinates':[1024_1024_128]}}_'zoomFactor':4}}
+https://neuromancer-seung-import.appspot.com/#!{'layers':{'image':{'type':'image'_'source':'precomputed://gs://neuroglancer/golden_v0/image'}_'points':{'type':'pointAnnotation'_'points':[[1020.5_1017_128]]}}_'navigation':{'pose':{'position':{'voxelSize':[4_4_40]_'voxelCoordinates':[1024_1024_128]}}_'zoomFactor':4}}
 ```
 
 ## How to create self signed certificate for your local graph or state server.
