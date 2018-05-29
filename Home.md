@@ -1,6 +1,6 @@
 Welcome to the neuroglancer wiki!
 
-Get started with Neuroglancer by reading this fine [introductory document](https://drive.google.com/file/d/0B1ZqbPNMA3DaTDdTZ2lzOGhXQjA/view?usp=sharing).
+Get started with Neuroglancer by reading this fine [introductory document](https://drive.google.com/file/d/1ByLi5ikU5oFBkcZzQPdLP48Xupnol9EU/view?usp=sharing).
 
 ## How to add a layer to neuroglancer.
 ### Completing the Source
