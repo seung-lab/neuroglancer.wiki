@@ -94,3 +94,20 @@ class Connection(SockJSConnection):
         """
         print(state)
 ```
+
+# Usage
+- start a python session (can be in a jupyter notebook or not)
+- import the controller module (e.g. `import controller as C`)
+- call the controller constructor function `c = C.controller()`
+- create a neuroglancer browser session with the layers you want to view
+- at the end of the url before the ending '}', add `_'stateServer':'https://localhost:9999'` (you can customize the port number in the controller module or constructor function call)
+- travel to your localhost port, and add a browser security exception for the controller
+- refresh your neuroglancer page, you should see `state initialized` in your python session
+-you should now be able to set the neuroglancer focus point, and display points using the `c.set_pos` and `c.set_pts` functions respectively
+-If your segmentation layer is called 'seg', you can also set which segments are selected using the `c.set_segs` function
+
+## Trouble Shooting
+### the aio-http package version is not matched
+- pip install sockjs-tornado
+### the parameter number of sockjs do not match
+- pip install tornado==4.5.2
